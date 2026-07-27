@@ -14,10 +14,11 @@ app.use(express.json());
 
 // Configuración de la conexión a la base de datos de XAMPP
 const db = mysql.createConnection({
-  host: process.env.DB_HOST || 'localhost',
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'refaccionaria_motos'
+    host: process.env.DB_HOST || process.env.MYSQLHOST,
+    user: process.env.DB_USER || process.env.MYSQLUSER,
+    password: process.env.DB_PASSWORD || process.env.MYSQLPASSWORD,
+    database: process.env.DB_NAME || process.env.MYSQLDATABASE,
+    port: process.env.DB_PORT || process.env.MYSQLPORT || 28263
 });
 
 // Conectar a MySQL con el estilo visual solicitado
@@ -292,7 +293,8 @@ app.delete('/api/compras/:id', (req, res) => {
 });
 
 // Iniciar servidor forzado estrictamente en el puerto 3000
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
+
 app.listen(PORT, () => {
-  console.log(`🚀 Servidor corriendo en http://localhost:${PORT}`);
+  console.log(`Servidor ejecutándose en el puerto ${PORT}`);
 });
