@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 
+const API = "https://refaccionaria-motos-production.up.railway.app";
+
 export default function Clientes({ onVolver }) {
   const [clientes, setClientes] = useState([]);
   const [busqueda, setBusqueda] = useState('');
@@ -12,12 +14,12 @@ export default function Clientes({ onVolver }) {
 
   const cargarDatos = async () => {
     try {
-      const res = await fetch('http://127.0.0.1:3000/api/clientes');
+      const res = await fetch(`${API}/api/clientes`);
       const data = await res.json();
       setClientes(data);
     } catch (err) {
       console.error("Error al conectar con el servidor:", err);
-      alert("No se pudo conectar al servidor backend en el puerto 3000");
+      alert("No se pudo conectar con el servidor.");
     }
   };
 
@@ -32,14 +34,14 @@ export default function Clientes({ onVolver }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const url = idEditando 
-        ? `http://127.0.0.1:3000/api/clientes/${idEditando}`
-        : 'http://127.0.0.1:3000/api/clientes';
+      const url = idEditando
+  ? `${API}/api/clientes/${idEditando}`
+  : `${API}/api/clientes`;
       
       const method = idEditando ? 'PUT' : 'POST';
 
       const res = await fetch(url, {
-        method: method,
+        method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formCliente)
       });
@@ -55,7 +57,7 @@ export default function Clientes({ onVolver }) {
       }
     } catch (error) {
       console.error('Error de red:', error);
-      alert('Error de conexión con el servidor backend.');
+      alert('Error de conexión con el servidor.');
     }
   };
 
@@ -78,7 +80,7 @@ export default function Clientes({ onVolver }) {
     if (!window.confirm('¿Estás seguro de que deseas eliminar este cliente?')) return;
     
     try {
-      const res = await fetch(`http://127.0.0.1:3000/api/clientes/${id}`, {
+      const res = await fetch(`${API}/api/clientes/${id}`, {
         method: 'DELETE'
       });
 
@@ -298,7 +300,7 @@ export default function Clientes({ onVolver }) {
             </div>
 
             <div className="pt-4 border-t border-slate-800 text-right text-[11px] text-slate-500">
-              Base de datos conectada a MySQL (XAMPP)
+              Base de datos conectada a Railway MySQL
             </div>
 
           </div>

@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 
+const API = "https://refaccionaria-motos-production.up.railway.app";
+
 export default function Proveedores({ onVolver }) {
   const [proveedores, setProveedores] = useState([]);
   const [busqueda, setBusqueda] = useState('');
@@ -12,12 +14,12 @@ export default function Proveedores({ onVolver }) {
 
   const cargarDatos = async () => {
     try {
-      const res = await fetch('http://127.0.0.1:3000/api/proveedores');
+      const res = await fetch(`${API}/api/proveedores`);
       const data = await res.json();
       setProveedores(data);
     } catch (err) {
       console.error("Error al conectar con el servidor:", err);
-      alert("No se pudo conectar al servidor backend en el puerto 3000");
+      alert("No se pudo conectar con el servidor.");
     }
   };
 
@@ -32,9 +34,9 @@ export default function Proveedores({ onVolver }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const url = idEditando 
-        ? `http://127.0.0.1:3000/api/proveedores/${idEditando}`
-        : 'http://127.0.0.1:3000/api/proveedores';
+     const url = idEditando
+  ? `${API}/api/proveedores/${idEditando}`
+  : `${API}/api/proveedores`;
       
       const method = idEditando ? 'PUT' : 'POST';
 
@@ -55,7 +57,7 @@ export default function Proveedores({ onVolver }) {
       }
     } catch (error) {
       console.error('Error de red:', error);
-      alert('Error de conexión con el servidor backend.');
+      alert('Error de conexión con el servidor.');
     }
   };
 
@@ -78,7 +80,7 @@ export default function Proveedores({ onVolver }) {
     if (!window.confirm('¿Estás seguro de que deseas eliminar este proveedor?')) return;
     
     try {
-      const res = await fetch(`http://127.0.0.1:3000/api/proveedores/${id}`, {
+      const res = await fetch(`${API}/api/proveedores/${id}`, {
         method: 'DELETE'
       });
 
@@ -91,7 +93,7 @@ export default function Proveedores({ onVolver }) {
       }
     } catch (error) {
       console.error('Error:', error);
-      alert('Error de conexión con el servidor backend.');
+     alert('Error de conexión con el servidor.');
     }
   };
 
@@ -298,7 +300,7 @@ export default function Proveedores({ onVolver }) {
             </div>
 
             <div className="pt-4 border-t border-slate-800 text-right text-[11px] text-slate-500">
-              Base de datos conectada a MySQL (XAMPP)
+             Base de datos conectada a Railway MySQL
             </div>
 
           </div>

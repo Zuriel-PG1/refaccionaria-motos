@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 
+const API = "https://refaccionaria-motos-production.up.railway.app";
+
 export default function Productos({ onVolver }) {
   const [productos, setProductos] = useState([]);
   const [proveedores, setProveedores] = useState([]);
@@ -15,17 +17,17 @@ export default function Productos({ onVolver }) {
   const cargarDatos = async () => {
     try {
       // Cargar productos
-      const resProd = await fetch('http://127.0.0.1:3000/api/productos');
+    const resProd = await fetch(`${API}/api/productos`);
       const dataProd = await resProd.json();
       setProductos(dataProd);
 
       // Cargar proveedores para el selector desplegable
-      const resProv = await fetch('http://127.0.0.1:3000/api/proveedores');
+      const resProv = await fetch(`${API}/api/proveedores`);
       const dataProv = await resProv.json();
       setProveedores(dataProv);
     } catch (err) {
       console.error("Error al conectar con el servidor:", err);
-      alert("No se pudo conectar al servidor backend en el puerto 3000");
+      alert("No se pudo conectar con el servidor.");
     }
   };
 
@@ -40,14 +42,14 @@ export default function Productos({ onVolver }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const url = idEditando 
-        ? `http://127.0.0.1:3000/api/productos/${idEditando}`
-        : 'http://127.0.0.1:3000/api/productos';
+const url = idEditando
+  ? `${API}/api/productos/${idEditando}`
+  : `${API}/api/productos`;
       
       const method = idEditando ? 'PUT' : 'POST';
 
       const res = await fetch(url, {
-        method: method,
+        method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formProducto)
       });
@@ -92,7 +94,7 @@ export default function Productos({ onVolver }) {
     if (!window.confirm('¿Estás seguro de que deseas eliminar este producto?')) return;
     
     try {
-      const res = await fetch(`http://127.0.0.1:3000/api/productos/${id}`, {
+     const res = await fetch(`${API}/api/productos/${id}`, {
         method: 'DELETE'
       });
 
@@ -105,7 +107,7 @@ export default function Productos({ onVolver }) {
       }
     } catch (error) {
       console.error('Error:', error);
-      alert('Error de conexión con el servidor backend.');
+      alert('Error de conexión con el servidor.');
     }
   };
 
@@ -331,7 +333,7 @@ export default function Productos({ onVolver }) {
             </div>
 
             <div className="pt-4 border-t border-slate-800 text-right text-[11px] text-slate-500">
-              Base de datos conectada a MySQL (XAMPP)
+              Base de datos conectada a Railway MySQL
             </div>
 
           </div>

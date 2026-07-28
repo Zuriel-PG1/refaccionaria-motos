@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 
+const API = "https://refaccionaria-motos-production.up.railway.app";
+
 export default function Compras({ onVolver }) {
   const [compras, setCompras] = useState([]);
   const [clientes, setClientes] = useState([]);
@@ -13,24 +15,23 @@ export default function Compras({ onVolver }) {
   const [productoSeleccionado, setProductoSeleccionado] = useState('');
   const [cantidadSeleccionada, setCantidadSeleccionada] = useState(1);
 
-  const cargarDatos = async () => {
-    try {
-      const resComp = await fetch('http://127.0.0.1:3000/api/compras');
-      const dataComp = await resComp.json();
-      setCompras(Array.isArray(dataComp) ? dataComp : []);
+const cargarDatos = async () => {
+  try {
+    const resComp = await fetch(`${API}/api/compras`);
+    const dataComp = await resComp.json();
+    setCompras(Array.isArray(dataComp) ? dataComp : []);
 
-      const resCli = await fetch('http://127.0.0.1:3000/api/clientes');
-      const dataCli = await resCli.json();
-      setClientes(Array.isArray(dataCli) ? dataCli : []);
+    const resCli = await fetch(`${API}/api/clientes`);
+    const dataCli = await resCli.json();
+    setClientes(Array.isArray(dataCli) ? dataCli : []);
 
-      const resProd = await fetch('http://127.0.0.1:3000/api/productos');
-      const dataProd = await resProd.json();
-      setProductos(Array.isArray(dataProd) ? dataProd : []);
-    } catch (err) {
-      console.error("Error al conectar con el servidor:", err);
-    }
-  };
-
+    const resProd = await fetch(`${API}/api/productos`);
+    const dataProd = await resProd.json();
+    setProductos(Array.isArray(dataProd) ? dataProd : []);
+  } catch (err) {
+    console.error("Error al conectar con el servidor:", err);
+  }
+};
   useEffect(() => {
     cargarDatos();
   }, []);
@@ -104,7 +105,7 @@ export default function Compras({ onVolver }) {
           fecha_compra: fechaCompra
         };
 
-        const res = await fetch('http://127.0.0.1:3000/api/compras', {
+        const res = await fetch(`${API}/api/compras`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(bodyData)
@@ -142,7 +143,7 @@ export default function Compras({ onVolver }) {
     if (!window.confirm('¿Estás seguro de que deseas eliminar este registro?')) return;
     
     try {
-      const res = await fetch(`http://127.0.0.1:3000/api/compras/${id}`, {
+     const res = await fetch(`${API}/api/compras/${id}`, {
         method: 'DELETE'
       });
 
@@ -416,7 +417,7 @@ export default function Compras({ onVolver }) {
             </div>
 
             <div className="pt-2 border-t border-slate-800 text-right text-[11px] text-slate-500">
-              Base de datos conectada a MySQL (XAMPP)
+             Base de datos conectada a Railway MySQL
             </div>
           </div>
         </div>
